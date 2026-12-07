@@ -1,9 +1,10 @@
 import { Navigate, Outlet } from "react-router-dom"
+import { useAppSelector } from "../app/hooks"
 
 const ProtectedRoute = () => {
-    const token = localStorage.getItem("token")
+    const user = useAppSelector((state) => state.auth.user)
   
-    if(!token) {
+    if(!user) {
         return <Navigate to="/login" replace />
 
     }

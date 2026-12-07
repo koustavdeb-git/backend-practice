@@ -26,11 +26,11 @@ const Login = () => {
             const result = response.data
             console.log(result)
 
-            if(!result.token) {
-                throw new Error(result.message || "Login Failed")
-            }
+            // if(!result.token) {
+            //     throw new Error(result.message || "Login Failed")
+            // }
 
-            localStorage.setItem("token", result.token)
+            // localStorage.setItem("token", result.token)
 
             dispatch(setCredentials(result.user))
 
