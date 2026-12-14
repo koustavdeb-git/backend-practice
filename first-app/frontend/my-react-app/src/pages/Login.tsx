@@ -15,7 +15,12 @@ const Login = () => {
         register,
         handleSubmit,
         formState: { errors, isSubmitting }
-    } = useForm<LoginFormData>()
+    } = useForm<LoginFormData>({
+        defaultValues: {
+            email: 'koustav@example.com',
+            password: 'myPassword123'
+        }
+    })
 
     const navigate = useNavigate()
 

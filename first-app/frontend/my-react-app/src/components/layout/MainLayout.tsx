@@ -6,7 +6,6 @@ const MainLayout = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const handleLogout = () => {
-    localStorage.removeItem("token")
     dispatch(logout())
     navigate("/login")
   }

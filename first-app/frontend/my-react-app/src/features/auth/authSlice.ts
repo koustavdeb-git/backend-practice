@@ -8,12 +8,14 @@ interface User {
 
 interface AuthState {
     user: User | null;
-    isAuthenticated: boolean
+    isAuthenticated: boolean;
+    isLoading: boolean;
 }
 
 const initialAuthState: AuthState = {
     user : null,
-    isAuthenticated: false
+    isAuthenticated: false,
+    isLoading: true 
 }
 
 const authSlice = createSlice({
@@ -22,14 +24,19 @@ const authSlice = createSlice({
     reducers: {
         setCredentials: (state, action: PayloadAction<User>) => {
             state.user = action.payload;
-            state.isAuthenticated = true
+            state.isAuthenticated = true;
+            state.isLoading = false
         },
         logout: (state) => {
             state.user = null;
             state.isAuthenticated = false
+            state.isLoading = false
+        },
+        setLoading: (state, action: PayloadAction<boolean>) => {
+            state.isLoading = action.payload
         }
     }
 })
 
-export const {setCredentials, logout} = authSlice.actions;
+export const {setCredentials, logout, setLoading} = authSlice.actions;
 export default authSlice.reducer;
