@@ -1,14 +1,20 @@
-import { Outlet, useNavigate } from "react-router-dom"
-import { useAppDispatch } from "../../app/hooks"
-import { logout } from "../../features/auth/authSlice"
+import { Outlet, useNavigate } from "react-router-dom";
+import { useAppDispatch } from "../../app/hooks";
+import { logout } from "../../features/auth/authSlice";
+import api from "../../api/axiosInterceptors";
 
 const MainLayout = () => {
-  const dispatch = useAppDispatch()
-  const navigate = useNavigate()
-  const handleLogout = () => {
-    dispatch(logout())
-    navigate("/login")
-  }
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const handleLogout = async () => {
+    try {
+      await api.post("/auth/logout");
+      dispatch(logout());
+      navigate("/login");
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
       {/* Sticky Header */}
@@ -18,9 +24,12 @@ const MainLayout = () => {
             Fullstack Practice
           </h2>
 
-          <button 
-          onClick={handleLogout}
-          className="border rounded-md p-2 cursor-pointer">Logout</button>
+          <button
+            onClick={handleLogout}
+            className="border rounded-md p-2 cursor-pointer"
+          >
+            Logout
+          </button>
         </div>
       </header>
 
@@ -31,7 +40,7 @@ const MainLayout = () => {
         </div>
       </main>
     </div>
-  )
-}
+  );
+};
 
-export default MainLayout
+export default MainLayout;
