@@ -141,5 +141,16 @@ const getProfile = async (req, res) => {
     }
 };
 
+const logout = (req, res) => {
+    res.clearCookie('accessToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax'
+    });
 
-module.exports = { register, login, getProfile };
+    return res.status(200).json({
+        message: 'Logout successful'
+    });
+};
+
+module.exports = { register, login, getProfile, logout };
